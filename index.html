@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LivraisonSecure — Réservez simplement votre livraison de colis.">
+  <title>LivraisonSecure — Votre colis, notre priorité</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="LivraisonSecure, accueil">
+      <span class="brand-mark">L<span>.</span></span>
+      <span>Livraison<span class="brand-light">Secure</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#services">Nos services</a>
+      <a href="#engagements">Nos engagements</a>
+      <a class="nav-cta" href="reservation.html">Réserver <span>↗</span></a>
+    </nav>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"> LA LIVRAISON, EN TOUTE SÉRÉNITÉ</div>
+        <h1>Vos colis.<br><span>Notre priorité.</span></h1>
+        <p class="hero-description">Soyez livrés en toute sérénité a seulement <strong>1 euro</strong>, profitez d'une expérience de livraison simple, claire et pensée autour de vos besoins.</p>
+        <a class="button button-primary button-large" href="reservation.html">Sécuriser la livraison à 1 euro <span class="button-arrow">↗</span></a>
+        <div class="hero-note"><span class="note-check">✓</span> Une réservation en quelques étapes seulement</div>
+      </div>
+      <div class="hero-visual">
+        
+        <div class="floating-card">
+          <span class="floating-icon">✳</span>
+          <div><strong>Simple. Sûr. Efficace.</strong><small>La tranquillité à chaque étape.</small></div>
+        </div>
+        <div class="hero-index">01 <span>/</span> 03</div>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="engagements">
+      <div><span class="strip-number">01</span><p><strong>Simple à réserver</strong><small>Quelques informations suffisent.</small></p></div>
+      <div><span class="strip-number">02</span><p><strong>Vos informations</strong><small>Un formulaire clair et structuré.</small></p></div>
+      <div><span class="strip-number">03</span><p><strong>Une expérience fluide</strong><small>Du début à la confirmation.</small></p></div>
+    </section>
+
+    <section class="services section-wrap" id="services">
+      <div class="section-heading">
+        <div><div class="eyebrow">L'EXPÉRIENCE LIVRAISONSECURE</div><h2>La livraison, <span>sans complication.</span></h2></div>
+        <p>Parce qu'envoyer un colis devrait être aussi simple que de le préparer.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card service-card-main">
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=85" alt="Colis prêts à être expédiés">
+          <div class="service-overlay"><span>01 / RÉSERVATION</span><h3>Un parcours<br>tout simplement fluide.</h3></div>
+        </article>
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=900&q=85" alt="Carton d'expédition">
+          <div class="service-overlay"><span>02 / ORGANISATION</span><h3>Chaque détail<br>a son importance.</h3></div>
+        </article>
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=85" alt="Véhicule de livraison">
+          <div class="service-overlay"><span>03 / LIVRAISON</span><h3>Votre colis en<br>bonnes mains.</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="eyebrow">PRÊT À COMMENCER ?</div>
+      <h2>Votre prochaine livraison<br>commence ici.</h2>
+      <a class="button button-light button-large" href="reservation.html">Sécuriser la livraison à 1 euro <span class="button-arrow">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">L<span>.</span></span><span>Livraison<span class="brand-light">Secure</span></span></a>
+    <p>La simplicité au service de vos colis.</p>
+    <span>© <span id="year"></span> LivraisonSecure.</span>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.main-nav');
+    toggle.addEventListener('click', () => {
+      const opened = nav.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(opened));
+    });
+  </script>
+</body>
+</html>

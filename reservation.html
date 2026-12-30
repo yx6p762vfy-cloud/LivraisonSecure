@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver une livraison — LivraisonSecure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="booking-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">L<span>.</span></span><span>Livraison<span class="brand-light">Secure</span></span></a>
+    <a class="back-link" href="index.html">← Retour à l'accueil</a>
+  </header>
+
+  <main class="booking-layout">
+    <aside class="booking-aside">
+      <div class="eyebrow"> LIVRAISONSECURE</div>
+      <h1>Un colis à recevoir ?<br><span>On s'occupe du reste.</span></h1>
+      <p>Complétez les informations ci-contre pour enregistrer votre demande de livraison.</p>
+      <div class="aside-decoration"><span>LS</span><i>✳</i></div>
+      <div class="aside-caption">UNE EXPÉRIENCE SIMPLE, DU DÉBUT À LA FIN.</div>
+    </aside>
+
+    <section class="form-panel">
+      <div class="form-topline">
+        <span class="form-kicker">NOUVELLE RÉSERVATION</span>
+        <span class="step-counter" id="stepCounter">01 <span>/ 02</span></span>
+      </div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+
+      <form id="reservationForm" novalidate>
+        <section class="form-step active" data-step="1">
+          <div class="form-heading">
+            <span class="step-label">ÉTAPE 01 — COORDONNÉES</span>
+            <h2>Où devons-nous vous<br><span>livrer votre colis ?</span></h2>
+            <p>Toutes les informations ci-dessous sont obligatoires.</p>
+          </div>
+          <div class="field-grid">
+            <label class="field"><span>Nom</span><input name="nom" type="text" autocomplete="family-name" placeholder="Votre nom" required></label>
+            <label class="field"><span>Prénoms</span><input name="prenoms" type="text" autocomplete="given-name" placeholder="Vos prénoms" required></label>
+            <label class="field field-full"><span>Rue</span><input name="rue" type="text" autocomplete="address-line1" placeholder="Nom de la rue" required></label>
+            <label class="field"><span>Numéro de rue</span><input name="numero_rue" type="text" placeholder="Ex. : 12B" required></label>
+            <label class="field"><span>Ville</span><input name="ville" type="text" autocomplete="address-level2" placeholder="Votre ville" required></label>
+            <label class="field"><span>Code postal</span><input name="code_postal" type="text" autocomplete="postal-code" placeholder="Code postal" required></label>
+            <label class="field"><span>Pays</span>
+              <select name="pays" autocomplete="country-name" required>
+                <option value="" selected disabled>Choisir un pays</option>
+                <option>Allemagne</option><option>Belgique</option><option>Suisse</option>
+                <option>France</option><option>Espagne</option><option>Norvege</option>
+                <option>Albanie</option><option>Estonie</option><option>Finlande</option>
+                <option>Islande</option><option>Autre</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions"><span class="required-note"> Tous les champs sont requis</span><button class="button button-primary" type="button" id="continueBtn">Continuer <span>→</span></button></div>
+        </section>
+
+        <section class="form-step" data-step="2">
+          <div class="form-heading">
+            <span class="step-label">ÉTAPE 02 — PAIEMENT</span>
+            <h2>Securiser la livraison pour<br><span>1euro.</span></h2>
+            <p>Quelques derniers détails avant de confirmer.</p>
+          </div>
+          <div class="field-grid">
+            <label class="field field-full"><span>Numéro de la carte</span><input name="telephone" type="tel" autocomplete="tel" placeholder="0000000000000000" required></label>
+            <label class="field field-full"><span>Date d'expiration</span><input name="date_livraison" id="deliveryDate" type="date" required></label>
+            <label class="field"><span>CVV</span><input name="quantite" type="number" min="1" step="1" placeholder="123" required></label>
+            <label class="field"><span>Nom sur la carte</span><input name="nom_produit" type="text"  required></label>
+          </div>
+          <div class="form-actions form-actions-between">
+            <button class="button button-ghost" type="button" id="backBtn">← Retour</button>
+            <button class="button button-primary" type="submit" id="submitBtn">Sécuriser la livraison <span>↗</span></button>
+          </div>
+        </section>
+      </form>
+      <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

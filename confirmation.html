@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livraison réservée — LivraisonSecure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="confirmation-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">L<span>.</span></span><span>Livraison<span class="brand-light">Secure</span></span></a>
+  </header>
+  <main class="confirmation-content">
+    <div class="success-symbol"><span>✓</span></div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> DEMANDE ENREGISTRÉE</div>
+    <h1>Livraison <span>sécurisée.</span></h1>
+    <p>Votre demande a bien été enregistrée dans notre espace de réservation.Votre code de livraison est <strong>24KP</strong> . Ce code vous permettra de récupérer votre livraison</p>
+    <a class="button button-primary button-large" href="index.html">Retour à l'accueil <span>↗</span></a>
+    <div class="confirmation-reference" id="confirmationReference"></div>
+  </main>
+  <script>
+    const ref = new URLSearchParams(location.search).get('ref');
+    if (ref) document.getElementById('confirmationReference').textContent = 'Référence de démonstration : ' + ref;
+  </script>
+</body>
+</html>

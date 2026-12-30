@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — LivraisonSecure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">L<span>.</span></span><span>Livraison<span class="brand-light">Secure</span></span></a>
+    <a class="back-link" href="index.html">Voir le site ↗</a>
+  </header>
+  <main class="admin-wrap">
+    <div class="eyebrow">ESPACE PRIVÉ</div>
+    <h1>Gestion des <span>réservations.</span></h1>
+    <section class="admin-login" id="loginPanel">
+      <h2>Connexion administrateur</h2>
+      <p>Connectez-vous avec le compte administrateur créé dans Supabase.</p>
+      <form id="loginForm">
+        <label class="field"><span>Adresse e-mail</span><input type="email" id="adminEmail" required autocomplete="username"></label>
+        <label class="field"><span>Mot de passe</span><input type="password" id="adminPassword" required autocomplete="current-password"></label>
+        <button class="button button-primary" type="submit" id="loginBtn">Se connecter →</button>
+      </form>
+      <div class="form-message" id="adminMessage" role="alert"></div>
+    </section>
+    <section id="dashboard" class="dashboard hidden">
+      <div class="dashboard-top"><div><h2>Réservations reçues</h2><p id="reservationCount">Chargement…</p></div><button class="button button-ghost" id="logoutBtn">Déconnexion</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Date d'enregistrement</th><th>Client</th><th>Adresse</th><th>Téléphone</th><th>Livraison</th><th>Colis</th></tr></thead><tbody id="reservationRows"></tbody></table></div>
+      <p class="admin-hint">Les données affichées sont les valeurs brutes enregistrées dans la table Supabase.</p>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
