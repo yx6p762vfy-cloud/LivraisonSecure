@@ -64,36 +64,51 @@ continueBtn.addEventListener("click", () => {
 backBtn.addEventListener("click", () => showStep(1));
 
 form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!validateStep(2)) return;
+event.preventDefault();
 
-  if (!supabase) {
-    showMessage("La connexion Supabase n'est pas configurée. Complète supabase-config.js puis réessaie.");
-    return;
-  }
+if (!validateStep(2)) return;
 
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = "Enregistrement…";
-
-  const values = Object.fromEntries(new FormData(form).entries());
-  // Les valeurs sont enregistrées telles que saisies, sans transformation métier.
-  // La date d'enregistrement est ajoutée par la base de données.
-  const { data, error } = await supabase
-    .from("reservations")
-    .insert([values]);
-
-if (error) {
-    console.error("Erreur Supabase :", error);
-    throw error;
+if (!supabase) {
+showMessage("La connexion Supabase n'est pas configurée.");
+return;
 }
 
-  if (error) {
-    console.error("Erreur Supabase :", error);
-    showMessage("Impossible d'enregistrer la réservation. Vérifie la configuration Supabase et les règles SQL. Détail : " + error.message);
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = 'Sécuriser la livraison <span>↗</span>';
-    return;
-  }
+submitBtn.disabled = true;
+submitBtn.innerHTML = "Enregistrement…";
 
-  window.location.href = `confirmation.html?ref=${encodeURIComponent(data.id)}`;
+try {
+const values = Object.fromEntries(
+new FormData(form).entries()
+);
+
+const { error } = await supabase
+  .from("reservations")
+  .insert([values]);
+
+if (error) {
+  console.error("Erreur Supabase :", error);
+  showMessage(
+    "Impossible d'enregistrer la réservation : " +
+    error.message
+  );
+
+  submitBtn.disabled = false;
+  submitBtn.innerHTML =
+    'Sécuriser la livraison <span>↗️</span>';
+  return;
+}
+
+window.location.href = "confirmation.html";
+} catch (error) {
+console.error("Erreur :", error);
+
+showMessage(
+  "Une erreur inattendue est survenue : " +
+  error.message
+);
+
+submitBtn.disabled = false;
+submitBtn.innerHTML =
+  'Sécuriser la livraison <span>↗️</span>';
+}
 });
