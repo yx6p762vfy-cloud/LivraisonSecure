@@ -80,9 +80,12 @@ form.addEventListener("submit", async (event) => {
   // La date d'enregistrement est ajoutée par la base de données.
   const { data, error } = await supabase
     .from("reservations")
-    .insert([values])
-    .select("id")
-    .single();
+    .insert([values]);
+
+if (error) {
+    console.error("Erreur Supabase :", error);
+    throw error;
+}
 
   if (error) {
     console.error("Erreur Supabase :", error);
